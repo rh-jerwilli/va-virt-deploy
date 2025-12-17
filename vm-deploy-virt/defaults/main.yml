@@ -1,0 +1,18 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for vm-deploy-virt
+# General VM identity
+vm_name: demo-rhel9
+vm_namespace: default
+vm_app_label: demo-vm
+
+# VM sizing
+vm_cpu_request: "2"
+vm_memory_request: "4Gi"
+vm_storage_request: "30Gi"
+
+# OS image / preference
+# Name of DataSource for templates, by default this is openshift-virtualization-images
+vm_preference_os: rhel9
+vm_custom_template_namespace: openshift-virtualization-os-images
+vm_instance_type: u1.medium

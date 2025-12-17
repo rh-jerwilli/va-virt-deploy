@@ -1,0 +1,4 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for vm-deploy-virt
+- import_tasks: deploy-rhel-resource.yml
