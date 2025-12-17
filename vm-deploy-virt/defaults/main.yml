@@ -3,7 +3,7 @@
 # defaults file for vm-deploy-virt
 # General VM identity
 vm_name: demo-rhel9
-vm_namespace: default
+vm_namespace: "{{ vm_namespace | default('default') }}"
 vm_app_label: demo-vm
 
 # VM sizing
@@ -16,3 +16,10 @@ vm_storage_request: "30Gi"
 vm_preference_os: rhel9
 vm_custom_template_namespace: openshift-virtualization-os-images
 vm_instance_type: u1.medium
+
+# VM POWER STATE
+ticket_number: "{{ ticket_number | default('') }}" # if tied to servicenow
+desired_power_state: "{{ desired_power_state }}" # powered_on | powered_off | restart
+wait_for_ready: "{{ wait_for_ready }}"
+wait_timeout: "{{ wait_timeout }}"
+wait_sleep: "{{ wait_sleep }}"
